@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Admin Dashboard - Passport Automation System</title>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<div class="navbar">
+  <div class="brand"><a href="index.html" style="color:#fff;text-decoration:none">Passport<span>Automation</span></a></div>
+  <nav>
+    <span id="welcomeText" style="margin-right:20px;opacity:0.85;"></span>
+    <a href="#" onclick="logout()">Logout</a>
+  </nav>
+</div>
+
+<div class="container">
+  <h1 class="page-title">Officer dashboard</h1>
+  <p class="page-subtitle">Review applications, schedule appointments, record police verification, and issue passports.</p>
+
+  <div class="stats-grid" id="statsGrid"></div>
+
+  <div class="card">
+    <div class="flex-between">
+      <h3 style="margin:0;">All applications</h3>
+      <select id="statusFilter" style="max-width:220px;padding:8px;border:1px solid var(--border);border-radius:6px;">
+        <option value="">All statuses</option>
+        <option>Submitted</option>
+        <option>Under Review</option>
+        <option>Appointment Scheduled</option>
+        <option>Police Verification Pending</option>
+        <option>Police Verification Cleared</option>
+        <option>Approved</option>
+        <option>Rejected</option>
+        <option>Passport Issued</option>
+      </select>
+    </div>
+    <div style="overflow-x:auto; margin-top:16px;">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Applicant</th>
+            <th>Type</th>
+            <th>Status</th>
+            <th>Submitted</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="applicationsBody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- Simple modal-like action panel -->
+<div id="actionPanel" class="card" style="display:none; position:fixed; bottom:20px; right:20px; left:20px; max-width:420px; margin:0 auto; box-shadow:0 8px 24px rgba(0,0,0,0.15); z-index:10;">
+  <div class="flex-between">
+    <h3 style="margin:0;" id="actionTitle">Update application</h3>
+    <button class="btn btn-sm btn-secondary" onclick="closeActionPanel()">Close</button>
+  </div>
+  <div id="actionBody" class="mt-16"></div>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

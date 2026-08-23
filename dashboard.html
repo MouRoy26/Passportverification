@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>My Dashboard - Passport Automation System</title>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<div class="navbar">
+  <div class="brand"><a href="index.html" style="color:#fff;text-decoration:none">Passport<span>Automation</span></a></div>
+  <nav>
+    <span id="welcomeText" style="margin-right:20px;opacity:0.85;"></span>
+    <a href="apply.html">New application</a>
+    <a href="#" onclick="logout()">Logout</a>
+  </nav>
+</div>
+
+<div class="container">
+  <div class="flex-between">
+    <div>
+      <h1 class="page-title">My applications</h1>
+      <p class="page-subtitle">Track the status of every passport application you've submitted.</p>
+    </div>
+    <a class="btn btn-primary" href="apply.html">+ New application</a>
+  </div>
+
+  <div id="emptyState" class="card text-center" style="display:none;">
+    <p>You haven't submitted any application yet.</p>
+    <a class="btn btn-primary" href="apply.html">Apply for a passport</a>
+  </div>
+
+  <div id="applicationsWrap" style="display:none;">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Type</th>
+          <th>Status</th>
+          <th>Appointment</th>
+          <th>Passport no.</th>
+          <th>Submitted</th>
+        </tr>
+      </thead>
+      <tbody id="applicationsBody"></tbody>
+    </table>
+  </div>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>
